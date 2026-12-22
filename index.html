@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>மன்னித்துவிடு மாலதி ❤️ | 3D Apology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kavivanar&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D Three.js பின்னணி (இதயம், ரோஜா இதழ்கள், ஒளிரும் துகள்கள்) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="broken-hearts-bg" class="broken-hearts-bg" aria-hidden="true"></div>
+
+  <!-- 0. LOGIN SCREEN (Nickname + Date of Birth) -->
+  <section id="login-screen" class="login-screen">
+    <div class="glass-card login-card">
+      <h1 class="login-title">உள்நுழையவும்</h1>
+
+      <form id="login-form" autocomplete="off">
+        <div class="login-field">
+          <label for="login-username">செல்லப்பெயர் (Nickname)</label>
+          <input
+            type="text"
+            id="login-username"
+            placeholder="Type your nickname"
+            required
+          />
+        </div>
+
+        <div class="login-field">
+          <label for="login-dob">பிறந்த தேதி (Date of Birth)</label>
+          <input
+            type="password"
+            id="login-dob"
+            placeholder="Type your date of birth (DD/MM/YYYY)"
+            required
+          />
+        </div>
+
+        <div id="login-transform-preview" class="login-transform hidden" aria-live="polite">
+          <p id="sorry-nickname-display" class="sorry-nickname"></p>
+          <p id="maalathy-name-display" class="maalathy-reveal"></p>
+        </div>
+
+        <p id="login-error" class="login-error" role="alert"></p>
+
+        <button type="submit" id="login-submit-btn" class="btn-romantic full-btn">
+          திறக்கவும் 💙
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Background Apology Song (Auto-plays on Login Submit) -->
+  <audio id="bg-apology-audio" src="audio/mannipaaya.mpeg" loop preload="auto"></audio>
+
+  <!-- MAIN APOLOGY WEBSITE (Unlocked after Login) -->
+  <div id="main-content" class="hidden">
+    <div class="floating-controls">
+      <button type="button" id="bg-music-toggle" class="floating-lock-btn" title="பாடல் இயக்கு / நிறுத்து">
+        🎵 இசை இயக்கு
+      </button>
+      <button type="button" id="lock-site-btn" class="floating-lock-btn" title="பூட்டு">
+        🔒 பூட்டு
+      </button>
+    </div>
+
+  <!-- 1. HERO SECTION – 3D ROMANTIC EXPERIENCE -->
+  <header id="hero" class="hero-section">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <!-- Boy asking sorry to girl 3D generated banner -->
+        <div class="couple-scene">
+          <img
+            src="image/hero-banner.jpg"
+            alt="பையன் பெண்ணிடம் மன்னிப்பு கேட்கும் 3D காட்சி"
+            class="couple-img"
+          />
+          <span class="sorry-heart-badge" aria-hidden="true">💙</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">மன்னித்துவிடு மாலதி...</h1>
+        <p class="hero-subtitle">
+          உன் மனதைப் புண்படுத்தியதற்கு மனதார மன்னிப்புக் கேட்கிறேன்.
+        </p>
+        <a href="#sincere-apology" class="btn-romantic" id="read-heart-btn">
+          என் மனதில் உள்ளதைப் படி 💙
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Blue Heart Marquee -->
+  <div class="blue-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>💙 மன்னித்துவிடு மாலதி 💙</span>
+      <span>Sorry Maalathy 💙</span>
+      <span>1000 முறை மன்னிப்பு, மாலதி 💙</span>
+      <span>💙 மன்னித்துவிடு மாலதி 💙</span>
+      <span>Sorry Maalathy 💙</span>
+      <span>1000 முறை மன்னிப்பு, மாலதி 💙</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1B. 3D ANIMATED MOTION VIDEO SHOWCASE (video/apolozie.mp4) -->
+    <section id="apology-video-3d" class="section">
+      <div class="container">
+        <div class="glass-card video-3d-card reveal-3d">
+          <h2 class="section-heading center">🎬 உனக்காக ஒரு 3D மன்னிப்பு காணொளி 💙</h2>
+          <p class="apology-text center" style="margin-bottom: 1.4rem;">
+            என் மனதின் உணர்வுகளை இந்த 3D காணொளியில் பார் மாலதி 💙
+          </p>
+
+          <div class="video-3d-stage">
+            <div class="video-3d-frame" id="video-3d-frame">
+              <div class="video-3d-glow" aria-hidden="true"></div>
+              <video
+                id="apology-motion-video"
+                class="apology-motion-video"
+                src="video/apolozie.mp4"
+                controls
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              >
+                உங்கள் உலாவி காணொளியை ஆதரிக்கவில்லை.
+              </video>
+            </div>
+          </div>
+
+          <div class="video-3d-actions">
+            <button type="button" id="video-sound-btn" class="btn-romantic small-btn">
+              🔊 ஒலியுடன் பார் (Play with Sound) 💙
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SINCERE APOLOGY SECTION -->
+    <section id="sincere-apology" class="section">
+      <div class="container">
+        <div class="glass-card apology-card reveal-3d">
+          <div class="glow-heart" aria-hidden="true">❤️</div>
+          <h2 class="section-heading">ஒரு மனதார்ந்த மன்னிப்பு</h2>
+          <p class="apology-text">
+            மாலதி, என் பேச்சாலும் செயலாலும் உன் மனதில் ஏற்பட்ட காயத்திற்கு மனதார வருந்துகிறேன்.
+            என் தவறை உணர்ந்திருக்கிறேன். அதற்கு எந்தக் காரணமும் சொல்ல விரும்பவில்லை.
+            உன் உணர்வுகளையும் முடிவையும் மதிக்கிறேன். மன்னித்துவிடு.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAALATHY NAME ANIMATION (1 Row, 2 Columns + Lightbox Blink) -->
+    <section id="name-animation" class="section">
+      <div class="container">
+        <div class="acrostic-columns">
+          <div class="acrostic-col">
+            <div class="lightbox-wrap">
+              <h2 class="section-heading center lightbox-blink">மாலதி 💙</h2>
+            </div>
+            <div class="acrostic-list single-col">
+              <div class="acrostic-item glass-card">
+                <span class="acrostic-letter">ம</span>
+                <span class="acrostic-meaning">மனதார என் தவறை ஒப்புக்கொள்கிறேன்.</span>
+              </div>
+              <div class="acrostic-item glass-card">
+                <span class="acrostic-letter">ஆ</span>
+                <span class="acrostic-meaning">ஆழமாக உன் மனதைப் புண்படுத்தியதற்கு வருந்துகிறேன்.</span>
+              </div>
+              <div class="acrostic-item glass-card">
+                <span class="acrostic-letter">ல</span>
+                <span class="acrostic-meaning">லேசாக நினைக்கவில்லை உன் வலியை.</span>
+              </div>
+              <div class="acrostic-item glass-card">
+                <span class="acrostic-letter">த</span>
+                <span class="acrostic-meaning">தவறு என்னுடையது என்பதை உணர்ந்துவிட்டேன்.</span>
+              </div>
+              <div class="acrostic-item glass-card">
+                <span class="acrostic-letter">ி</span>
+                <span class="acrostic-meaning">இனி உன் உணர்வுகளை மதித்து நடப்பேன்.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="acrostic-col">
+            <div class="lightbox-wrap">
+              <h2 class="section-heading center lightbox-blink">M A A L A T H Y 💙</h2>
+            </div>
+            <div class="acrostic-list single-col">
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">M</span><span class="acrostic-meaning">My mistake was real.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">A</span><span class="acrostic-meaning">And my regret is true.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">A</span><span class="acrostic-meaning">Accept my sincere apology.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">L</span><span class="acrostic-meaning">Let my actions speak.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">A</span><span class="acrostic-meaning">Always respect your feelings.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">T</span><span class="acrostic-meaning">Truly sorry.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">H</span><span class="acrostic-meaning">Hope you find peace.</span></div>
+              <div class="acrostic-item glass-card"><span class="acrostic-letter">Y</span><span class="acrostic-meaning">Your choice matters.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. APOLOGY LETTER SECTION (3D Animated Envelope) -->
+    <section id="letter-section" class="section">
+      <div class="container">
+        <h2 class="section-heading center">என் மன்னிப்புக் கடிதம்</h2>
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="letter-paper" id="letter-paper">
+              <div class="letter-inner">
+                <p>மாலதி,</p>
+                <p>
+                  உன்னிடம் மன்னிப்புக் கேட்பது வெறும் வார்த்தைக்காக இல்லை. நான் செய்த தவறை உணர்ந்ததால்தான்.
+                  உன் மனதைப் புண்படுத்தியதற்கு உண்மையாகவே வருந்துகிறேன்.
+                </p>
+                <p>என் மாற்றத்தை வார்த்தைகளால் அல்ல, செயல்களால் காட்ட முயற்சிப்பேன்.</p>
+                <p>உன் முடிவு எதுவாக இருந்தாலும் அதை மதிப்பேன்.</p>
+                <p class="letter-sign">மனதார மன்னிப்புக் கேட்கிறேன்.</p>
+              </div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+          </div>
+
+          <div class="letter-actions">
+            <button type="button" class="btn-romantic" id="open-letter-btn">
+              Open My Letter 💌
+            </button>
+            <button type="button" class="btn-secondary" id="save-letter-btn">
+              🖨️ Save Letter
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 1000 SORRY MAALATHY SECTION -->
+    <section id="sorry-1000" class="section">
+      <div class="container">
+        <div class="glass-card sorry-1000-card reveal-3d">
+          <div class="sorry-1000-number" id="sorry-counter">1000</div>
+          <h2 class="section-heading">1000 முறை மன்னிப்பு, மாலதி 💙</h2>
+          <p class="apology-text">
+            ஒரு முறை அல்ல, ஆயிரம் முறை உன்னிடம் மன்னிப்பு கேட்கிறேன் மாலதி.
+          </p>
+          <p class="tap-hint">✨ தட்டிப் பார் (Tap 1000) 💙</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ALL LANGUAGES ASK SORRY SECTION (India's 22 Scheduled Languages + English) -->
+    <section id="all-languages" class="section">
+      <div class="container">
+        <div class="tamil-floating-wrap reveal-3d">
+          <h2 class="section-heading center">🇮🇳 இந்திய மொழிகளில் மன்னிப்பு, மாலதி 💙</h2>
+          <div class="languages-grid">
+            <div class="lang-item"><span class="lang-name">தமிழ் (Tamil)</span><span class="lang-text">மன்னித்துவிடு மாலதி 💙</span></div>
+            <div class="lang-item"><span class="lang-name">English</span><span class="lang-text">Sorry Maalathy 💙</span></div>
+            <div class="lang-item"><span class="lang-name">हिन्दी (Hindi)</span><span class="lang-text">माफ़ कर दो मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">తెలుగు (Telugu)</span><span class="lang-text">నన్ను క్షమించు మాలతి 💙</span></div>
+            <div class="lang-item"><span class="lang-name">ಕನ್ನಡ (Kannada)</span><span class="lang-text">ನನ್ನನ್ನು ಕ್ಷಮಿಸು ಮಾಲತಿ 💙</span></div>
+            <div class="lang-item"><span class="lang-name">മലയാളം (Malayalam)</span><span class="lang-text">എന്നോട് ക്ഷമിക്കൂ മാലതി 💙</span></div>
+            <div class="lang-item"><span class="lang-name">বাংলা (Bengali)</span><span class="lang-text">আমাকে ক্ষমা করো মালতী 💙</span></div>
+            <div class="lang-item"><span class="lang-name">मराठी (Marathi)</span><span class="lang-text">मला माफ कर मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">ગુજરાતી (Gujarati)</span><span class="lang-text">મને માફ કર માલતી 💙</span></div>
+            <div class="lang-item"><span class="lang-name">ਪੰਜਾਬੀ (Punjabi)</span><span class="lang-text">ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ ਮਾਲਤੀ 💙</span></div>
+            <div class="lang-item"><span class="lang-name">اردو (Urdu)</span><span class="lang-text">مجھے معاف کر دو مالتی 💙</span></div>
+            <div class="lang-item"><span class="lang-name">ଓଡ଼ିଆ (Odia)</span><span class="lang-text">ମୋତେ କ୍ଷମା କର ମାଳତୀ 💙</span></div>
+            <div class="lang-item"><span class="lang-name">অসমীয়া (Assamese)</span><span class="lang-text">মোক ক্ষমা কৰা মালতী 💙</span></div>
+            <div class="lang-item"><span class="lang-name">संस्कृतम् (Sanskrit)</span><span class="lang-text">क्षाम्यतु मां मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">कॉशुर / كأشُر (Kashmiri)</span><span class="lang-text">معاف کر مالتی 💙</span></div>
+            <div class="lang-item"><span class="lang-name">कोंकणी (Konkani)</span><span class="lang-text">म्हाका माफ कर मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">মৈতৈলোন্ (Manipuri)</span><span class="lang-text">ঐঙোন্দা ঙাকপীয়ু মালতী 💙</span></div>
+            <div class="lang-item"><span class="lang-name">नेपाली (Nepali)</span><span class="lang-text">मलाई माफ गर मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">बर' (Bodo)</span><span class="lang-text">आंखौ निमाहा हो मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">डोगरी (Dogri)</span><span class="lang-text">मिगी माफ करी दे मालती 💙</span></div>
+            <div class="lang-item"><span class="lang-name">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</span><span class="lang-text">ᱤᱠᱟᱹᱧ ᱢᱮ ᱢᱟᱞᱚᱛᱤ 💙</span></div>
+            <div class="lang-item"><span class="lang-name">سنڌي (Sindhi)</span><span class="lang-text">مون کي معاف ڪر مالتي 💙</span></div>
+            <div class="lang-item"><span class="lang-name">मैथिली (Maithili)</span><span class="lang-text">हमरा माफ करू मालती 💙</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7A. TAMIL LETTERS APOLOGY (12 உயிரெழுத்துகள் & 18 மெய்யெழுத்துகள்) -->
+    <section id="tamil-letters-apology" class="section">
+      <div class="container">
+        <div class="tamil-floating-wrap reveal-3d">
+          <h2 class="section-heading center">12 உயிரெழுத்துகள் – மன்னிப்பு வார்த்தைகள் 💙</h2>
+          <div class="languages-grid">
+            <div class="lang-item"><span class="lang-name">அ</span><span class="lang-text">அன்புடன் மன்னிப்புக் கேட்கிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ஆ</span><span class="lang-text">ஆழமாக வருந்துகிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">இ</span><span class="lang-text">இனி தவறு செய்யமாட்டேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ஈ</span><span class="lang-text">ஈடுசெய்ய முடியாத தவறு செய்தேன்</span></div>
+            <div class="lang-item"><span class="lang-name">உ</span><span class="lang-text">உன் மனதைப் புண்படுத்திவிட்டேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ஊ</span><span class="lang-text">ஊமையாக அழும் என் மனதைப் புரிந்துகொள்</span></div>
+            <div class="lang-item"><span class="lang-name">எ</span><span class="lang-text">என் தவறை உணர்ந்துவிட்டேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ஏ</span><span class="lang-text">ஏற்றுக்கொள் என் மன்னிப்பை</span></div>
+            <div class="lang-item"><span class="lang-name">ஐ</span><span class="lang-text">ஐயமின்றி என் தவறுதான்</span></div>
+            <div class="lang-item"><span class="lang-name">ஒ</span><span class="lang-text">ஒவ்வொரு நொடியும் வருந்துகிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ஓ</span><span class="lang-text">ஓர் வாய்ப்பு கொடு</span></div>
+            <div class="lang-item"><span class="lang-name">ஔ</span><span class="lang-text">ஔவியம் போல உன் மனதைப் புண்படுத்திவிட்டேன்</span></div>
+          </div>
+
+          <h2 class="section-heading center" style="margin-top: 2.5rem;">18 மெய்யெழுத்துகள் – மன்னிப்பு வார்த்தைகள் 💙</h2>
+          <div class="languages-grid">
+            <div class="lang-item"><span class="lang-name">க்</span><span class="lang-text">காயப்படுத்தியதற்கு மன்னித்துவிடு</span></div>
+            <div class="lang-item"><span class="lang-name">ங்</span><span class="lang-text">ஙகரத்தில் தொடங்கும் இயல்பான மன்னிப்பு வார்த்தை இல்லை</span></div>
+            <div class="lang-item"><span class="lang-name">ச்</span><span class="lang-text">செய்த தவறுக்கு வருந்துகிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ஞ்</span><span class="lang-text">ஞாபகமெல்லாம் உன் மன்னிப்புக்காக ஏங்குகிறது</span></div>
+            <div class="lang-item"><span class="lang-name">ட்</span><span class="lang-text">தவறு செய்துவிட்டேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ண்</span><span class="lang-text">உன் மனக்காயத்திற்கு வருந்துகிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">த்</span><span class="lang-text">தயவுசெய்து மன்னித்துவிடு</span></div>
+            <div class="lang-item"><span class="lang-name">ந்</span><span class="lang-text">நெஞ்சார மன்னிப்புக் கேட்கிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ப்</span><span class="lang-text">பிழை செய்துவிட்டேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ம்</span><span class="lang-text">மனதார மன்னிப்புக் கேட்கிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ய்</span><span class="lang-text">யாரையும் காயப்படுத்த நினைக்கவில்லை</span></div>
+            <div class="lang-item"><span class="lang-name">ர்</span><span class="lang-text">ரொம்பவும் வருந்துகிறேன்</span></div>
+            <div class="lang-item"><span class="lang-name">ல்</span><span class="lang-text">இனி உன்னைப் புண்படுத்தமாட்டேன்</span></div>
+            <div class="lang-item"><span class="lang-name">வ்</span><span class="lang-text">வருந்துகிறேன், மன்னித்துவிடு</span></div>
+            <div class="lang-item"><span class="lang-name">ழ்</span><span class="lang-text">அழ வைத்ததற்கு மன்னித்துவிடு</span></div>
+            <div class="lang-item"><span class="lang-name">ள்</span><span class="lang-text">உள்ளம் முழுவதும் வருத்தம்</span></div>
+            <div class="lang-item"><span class="lang-name">ற்</span><span class="lang-text">குற்றம் என்னுடையது</span></div>
+            <div class="lang-item"><span class="lang-name">ன்</span><span class="lang-text">என் தவறை மன்னித்துவிடு</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7B. TAMIL LITERATURE & SONG SECTION -->
+    <section id="tamil-classics" class="section">
+      <div class="container">
+        <div class="tamil-floating-wrap reveal-3d">
+          <h2 class="section-heading center">📜 தமிழ் இலக்கிய மன்னிப்புச் செய்யுள்கள் 💙</h2>
+          <div class="languages-grid">
+            <div class="lang-item">
+              <span class="lang-name">திருக்குறள் – 151 (பொறையுடைமை)</span>
+              <span class="lang-text">அகழ்வாரைத் தாங்கும் நிலம்போலத் தம்மை இகழ்வார்ப் பொறுத்தல் தலை.</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">திருக்குறள் – 152 (பொறையுடைமை)</span>
+              <span class="lang-text">பொறுத்தல் இறப்பினை என்றும் அதனை மறத்தல் அதனினும் நன்று.</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">திருக்குறள் – 314 (இன்னா செய்யாமை)</span>
+              <span class="lang-text">இன்னா செய்தாரை ஒறுத்தல் அவர்நாண நன்னயம் செய்து விடல்.</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">நாலடியார் – 223 (நட்பிற் பிழைபொறுத்தல்)</span>
+              <span class="lang-text">ஒருவர் பொறையிருவர் நட்பு.</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">திருக்குறள் – 80 (அன்புடைமை)</span>
+              <span class="lang-text">அன்பின் வழியது உயிர்நிலை அஃதிலார்க்கு என்புதோல் போர்த்த உடம்பு.</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">சிலப்பதிகாரம் உணர்வில் (புதிய செய்யுள்)</span>
+              <span class="lang-text">தவறினைச் செய்தவன் தாழ்ந்து நிற்கின்றேன்,<br />தகாத செய்கையின் தன்மையை உணர்கின்றேன்;<br />அன்பினை இழந்திடும் அவலத்தை எண்ணி,<br />அருளுடன் மன்னித்திட வேண்டுகின்றேன்.</span>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">மைய உணர்வு: செய்த தவறை உணர்ந்து இழந்த உறவை மீண்டும் அணுகுதல் (கோவலன்–கண்ணகி பிரிவு).</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">மணிமேகலை உணர்வில் (புதிய செய்யுள்)</span>
+              <span class="lang-text">உயிரென மதித்த உன் உள்ளம் நோக,<br />உணர்வின்றிச் செய்தேன் தவறுகள் பலவே;<br />அறமெனும் வழியில் மனமதைத் திருத்தி,<br />அன்புடன் மன்னிப்பு வேண்டி நிற்கின்றேன்.</span>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">மைய உணர்வு: கருணை, அறம் மற்றும் செய்த தவறிலிருந்து மனம் திருந்துதல்.</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">N ♡ M — Naveen &amp; Maalathy</span>
+              <span class="lang-text">N♡M – No More Mistakes, Maalathy. 💙</span>
+            </div>
+          </div>
+
+          <div class="glass-card" style="margin-top: 2.5rem;">
+            <h2 class="section-heading center">🎵 பாடல்: மன்னித்துவிடு மாலதி 💙</h2>
+            <p class="apology-text center">
+              மன்னித்துவிடு மாலதி... என் மனதைப் புரிந்துவிடு...<br />
+              தெரியாமல் செய்த தவறை... ஒருமுறை பொறுத்துவிடு...<br />
+              உன் விழியில் கண்ணீர் வந்தால்... என் இதயம் வலிக்குதடி...<br />
+              உன் சிரிப்பை மீண்டும் காண... என் மனசு ஏங்குதடி... 💙
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7C. KOLLYWOOD AUDIO & VIDEO + IMPORT SECTION -->
+    <section id="kollywood-media" class="section">
+      <div class="container">
+        <div class="glass-card reveal-3d">
+          <h2 class="section-heading center">🎬 தமிழ் சினிமா மன்னிப்புப் பாடல்கள் &amp; காணொளி 💙</h2>
+          <p class="apology-text center" style="margin-bottom: 1.4rem;">
+            மாலதிக்கான சிறப்புப் பாடல்கள் — மவுஸை மேல் வைத்தாலே தானாக இசைக்கும் 💙
+          </p>
+
+          <!-- Selected Tamil Songs Grid (kadhale kadhale & neeyume nannume only) -->
+          <div id="kollywood-list" class="languages-grid" style="margin-bottom: 2rem;"></div>
+
+          <!-- Local & Online Audio Import / Video Import Players -->
+          <div class="media-import-grid">
+            <div class="media-box" id="audio-media-box">
+              <h3>🎵 ஒலி / பாடல் (Audio)</h3>
+              <label class="import-label" for="audio-import">
+                📂 Audio கோப்பைத் தேர்வு செய் (.mp3 / .wav)
+              </label>
+              <input type="file" id="audio-import" accept="audio/*" class="hidden-input" />
+              <div class="online-audio-row">
+                <input
+                  type="url"
+                  id="online-audio-url"
+                  class="online-url-input"
+                  placeholder="🌐 Online Audio URL (.mp3 / stream)"
+                  aria-label="Online Audio URL"
+                />
+                <button type="button" id="load-online-audio-btn" class="btn-romantic tiny-btn">
+                  இயக்கு ▶
+                </button>
+              </div>
+              <audio id="kollywood-audio-player" controls class="media-player hidden"></audio>
+              <p class="media-status" id="audio-file-name">உங்கள் .mp3 / .wav அல்லது Online Audio URL-ஐ இணைத்து இயக்கவும்</p>
+            </div>
+
+            <div class="media-box" id="video-media-box">
+              <h3>🎥 காணொளி (Video)</h3>
+              <label class="import-label" for="video-import">
+                🎬 Video கோப்பைத் தேர்வு செய் (.mp4 / .webm)
+              </label>
+              <input type="file" id="video-import" accept="video/*" class="hidden-input" />
+              <video id="kollywood-video-player" controls muted loop playsinline class="media-player" preload="metadata">
+                <source src="video/apolozie.mp4" type="video/mp4" />
+              </video>
+              <p class="media-status" id="video-file-name">இயல்புநிலை: video/apolozie.mp4 (Hover to Auto-Play)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7B. 3D HEART SECTION (Moved Down) -->
+    <section id="heart-3d-section" class="section heart-showcase">
+      <div class="container">
+        <div class="heart-canvas-wrap glass-card reveal-3d">
+          <canvas id="heart-canvas" aria-label="சுழலும் 3D இதயம்"></canvas>
+          <h2 class="sorry-3d-text">Sorry Maalathy 💙</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL SECTION -->
+    <section id="final-section" class="section final-section">
+      <div class="container">
+        <div class="glass-card final-card reveal-3d">
+          <div class="final-heart" aria-hidden="true">💙</div>
+          <p class="final-main">என் தவறுக்கு மனதார மன்னிப்புக் கேட்கிறேன், மாலதி.</p>
+          <p class="final-sub">மன்னிப்பது உன் விருப்பம். உன் முடிவை எப்போதும் மதிப்பேன்.</p>
+
+          <div class="final-choice-actions" id="final-choice-actions">
+            <button type="button" id="forgive-accept-btn" class="btn-romantic small-btn">
+              மன்னித்துவிடுகிறேன் 💙
+            </button>
+            <button type="button" id="need-time-btn" class="btn-secondary small-btn">
+              கொஞ்சம் நேரம் வேண்டும் 🌙
+            </button>
+          </div>
+
+          <div id="final-response-box" class="final-response hidden" aria-live="polite"></div>
+          <div class="rose-flower" aria-hidden="true">🌹</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
