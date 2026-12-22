@@ -1,5 +1,16 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = window.innerWidth < 768;
+let userPausedBgMusic = false;
+
+function resumeBgAudioIfAllowed() {
+  const bgAudio = document.getElementById("bg-apology-audio");
+  const mainContent = document.getElementById("main-content");
+  if (!bgAudio || userPausedBgMusic) return;
+  if (mainContent && mainContent.classList.contains("hidden")) return;
+  if (bgAudio.paused) {
+    bgAudio.play().catch(() => { });
+  }
+}
 
 // ==========================================
 // 0. HARDCODED LOGIN GATE (Nickname + DOB)
@@ -27,7 +38,6 @@ const ALLOWED_DOBS = ["13/10/2001", "13-10-2001", "13102001", "2001-10-13"];
   if (!loginScreen || !mainContent || !loginForm) return;
 
   let paraParaTimer = null;
-  let userPausedBgMusic = false;
 
   function syncMusicBtn() {
     if (!musicToggleBtn || !bgAudio) return;
@@ -661,7 +671,7 @@ if (!prefersReducedMotion) {
         el.pause();
       }
     });
-    const isExternalAudio = activeEl === audioPlayer || songAudios.includes(activeEl);
+    const isExternalAudio = activeEl === audioPlayer || activeEl === videoPlayer || songAudios.includes(activeEl);
     if (bgAudio && isExternalAudio && !bgAudio.paused) {
       bgAudio.pause();
     }
@@ -680,6 +690,7 @@ if (!prefersReducedMotion) {
 
     card.addEventListener("mouseleave", () => {
       songAudio.pause();
+      resumeBgAudioIfAllowed();
     });
   });
 
@@ -748,6 +759,7 @@ if (!prefersReducedMotion) {
     });
     videoBox.addEventListener("mouseleave", () => {
       videoPlayer.pause();
+      resumeBgAudioIfAllowed();
     });
   }
 
@@ -759,7 +771,46 @@ if (!prefersReducedMotion) {
     });
     audioBox.addEventListener("mouseleave", () => {
       audioPlayer.pause();
+      resumeBgAudioIfAllowed();
     });
+  }
+
+  // Auto-off video/audio & resume bg audio when moving to another section
+  if (typeof IntersectionObserver !== "undefined") {
+    const videoSection = document.getElementById("apology-video-3d");
+    const kollywoodSection = document.getElementById("kollywood-media");
+
+    if (videoSection && heroVideo) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              if (!heroVideo.paused) heroVideo.pause();
+              resumeBgAudioIfAllowed();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      videoObserver.observe(videoSection);
+    }
+
+    if (kollywoodSection) {
+      const mediaObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              [audioPlayer, videoPlayer, ...songAudios].forEach((el) => {
+                if (el && !el.paused) el.pause();
+              });
+              resumeBgAudioIfAllowed();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      mediaObserver.observe(kollywoodSection);
+    }
   }
 })();
 
@@ -802,6 +853,7 @@ if (!prefersReducedMotion) {
         video.play().catch(() => { });
       } else {
         video.muted = true;
+        resumeBgAudioIfAllowed();
       }
       updateLabel();
     });
@@ -876,3 +928,16 @@ if (!prefersReducedMotion) {
     });
   }
 })();
+
+// ==========================================
+// 11. DISABLE RIGHT-CLICK & MEDIA DRAG
+// ==========================================
+document.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+});
+
+document.addEventListener("dragstart", (e) => {
+  if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "VIDEO")) {
+    e.preventDefault();
+  }
+});
