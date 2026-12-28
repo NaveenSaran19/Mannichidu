@@ -82,6 +82,9 @@ const ALLOWED_DOBS = ["13/10/2001", "13-10-2001", "13102001", "2001-10-13"];
     loginScreen.classList.add("hidden");
     mainContent.classList.remove("hidden");
     scheduleParaParaBg();
+    if (typeof window.startHeroBannerSequence === "function") {
+      window.startHeroBannerSequence();
+    }
     if (typeof ScrollTrigger !== "undefined") {
       ScrollTrigger.refresh();
     }
@@ -91,6 +94,9 @@ const ALLOWED_DOBS = ["13/10/2001", "13-10-2001", "13102001", "2001-10-13"];
     clearTimeout(paraParaTimer);
     userPausedBgMusic = false;
     finalPopupShown = false;
+    if (typeof window.stopHeroBannerSequence === "function") {
+      window.stopHeroBannerSequence();
+    }
     mainContent.classList.add("hidden");
     loginScreen.classList.remove("hidden");
     if (bgAudio) {
@@ -945,3 +951,77 @@ document.addEventListener("dragstart", (e) => {
     e.preventDefault();
   }
 });
+
+// ==========================================
+// 12. HERO VIDEO-TO-BANNER AUTO-SCROLLER
+//     Plays make_aniamtion_29247934.mp4 -> auto-scrolls to
+//     sorry-maalathy-banner.jpg -> hero-banner.jpg -> loops
+// ==========================================
+(function initHeroBannerScroller() {
+  const track = document.getElementById("hero-banner-track");
+  const bannerVideo = document.getElementById("hero-banner-video");
+  const dots = Array.from(document.querySelectorAll("#hero-banner-dots .banner-dot"));
+  const mainContent = document.getElementById("main-content");
+
+  if (!track || !bannerVideo) return;
+
+  const totalSlides = 3;
+  let currentSlide = 0;
+  let slideTimer = null;
+
+  function updateDots(index) {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === index);
+    });
+  }
+
+  function goToSlide(index) {
+    clearTimeout(slideTimer);
+    currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    updateDots(currentSlide);
+
+    if (currentSlide === 0) {
+      bannerVideo.currentTime = 0;
+      bannerVideo.play().catch(() => {
+        // If video cannot autoplay yet, advance to banner after 5s
+        slideTimer = setTimeout(() => goToSlide(1), 5000);
+      });
+    } else {
+      if (!bannerVideo.paused) bannerVideo.pause();
+      slideTimer = setTimeout(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+    }
+  }
+
+  // When animation video finishes, automatically scroll to the next banner
+  bannerVideo.addEventListener("ended", () => {
+    goToSlide(1);
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.slide || 0);
+      goToSlide(idx);
+    });
+  });
+
+  function startSequence() {
+    goToSlide(0);
+  }
+
+  function stopSequence() {
+    clearTimeout(slideTimer);
+    if (!bannerVideo.paused) bannerVideo.pause();
+    bannerVideo.currentTime = 0;
+  }
+
+  window.startHeroBannerSequence = startSequence;
+  window.stopHeroBannerSequence = stopSequence;
+
+  // Start automatically if already unlocked via sessionStorage
+  if (mainContent && !mainContent.classList.contains("hidden")) {
+    startSequence();
+  }
+})();

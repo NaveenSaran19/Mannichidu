@@ -80,13 +80,35 @@
   <header id="hero" class="hero-section">
     <div class="hero-overlay">
       <div class="hero-content">
-        <!-- Boy asking sorry to girl 3D generated banner -->
+        <!-- Hero Auto-Scroller: Video Animation -> Sorry Maalathy Banner -> Hero Banner -->
         <div class="couple-scene">
-          <img
-            src="image/hero-banner.jpg"
-            alt="பையன் பெண்ணிடம் மன்னிப்பு கேட்கும் 3D காட்சி"
-            class="couple-img"
-          />
+          <div class="hero-banner-scroller" id="hero-banner-scroller">
+            <div class="hero-banner-track" id="hero-banner-track">
+              <video
+                id="hero-banner-video"
+                class="couple-img hero-slide"
+                src="image/make_aniamtion_29247934.mp4"
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <img
+                src="image/sorry-maalathy-banner.jpg"
+                alt="Sorry Maalathy 3D Romantic Banner"
+                class="couple-img hero-slide"
+              />
+              <img
+                src="image/hero-banner.jpg"
+                alt="பையன் பெண்ணிடம் மன்னிப்பு கேட்கும் 3D காட்சி"
+                class="couple-img hero-slide"
+              />
+            </div>
+          </div>
+          <div class="hero-banner-dots" id="hero-banner-dots" aria-label="Hero Banner Slides">
+            <button type="button" class="banner-dot is-active" data-slide="0" aria-label="Animation Video"></button>
+            <button type="button" class="banner-dot" data-slide="1" aria-label="Sorry Maalathy Banner"></button>
+            <button type="button" class="banner-dot" data-slide="2" aria-label="3D Couple Banner"></button>
+          </div>
           <span class="sorry-heart-badge" aria-hidden="true">💙</span>
         </div>
 
