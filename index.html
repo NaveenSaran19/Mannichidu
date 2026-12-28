@@ -131,7 +131,6 @@
                 class="apology-motion-video"
                 src="video/apolozie.mp4"
                 controls
-                autoplay
                 muted
                 loop
                 playsinline
@@ -410,42 +409,22 @@
           </p>
 
           <!-- Selected Tamil Songs Grid (kadhale kadhale & neeyume nannume only) -->
-          <div id="kollywood-list" class="languages-grid" style="margin-bottom: 2rem;"></div>
+          <div id="kollywood-list" class="languages-grid" style="margin-bottom: 1.5rem;"></div>
 
-          <!-- Local & Online Audio Import / Video Import Players -->
+          <!-- Two Videos from video/ Folder -->
           <div class="media-import-grid">
-            <div class="media-box" id="audio-media-box">
-              <h3>🎵 ஒலி / பாடல் (Audio)</h3>
-              <label class="import-label" for="audio-import">
-                📂 Audio கோப்பைத் தேர்வு செய் (.mp3 / .wav)
-              </label>
-              <input type="file" id="audio-import" accept="audio/*" class="hidden-input" />
-              <div class="online-audio-row">
-                <input
-                  type="url"
-                  id="online-audio-url"
-                  class="online-url-input"
-                  placeholder="🌐 Online Audio URL (.mp3 / stream)"
-                  aria-label="Online Audio URL"
-                />
-                <button type="button" id="load-online-audio-btn" class="btn-romantic tiny-btn">
-                  இயக்கு ▶
-                </button>
-              </div>
-              <audio id="kollywood-audio-player" controls class="media-player hidden"></audio>
-              <p class="media-status" id="audio-file-name">உங்கள் .mp3 / .wav அல்லது Online Audio URL-ஐ இணைத்து இயக்கவும்</p>
+            <div class="media-box kollywood-video-card">
+              <span class="lang-name">🎬 சிறப்புக் காணொளி 1 💙</span>
+              <video controls loop playsinline class="media-player kollywood-video-item" preload="metadata">
+                <source src="video/246877329_291037199419306_7952971117773546240_n.mp4" type="video/mp4" />
+              </video>
             </div>
 
-            <div class="media-box" id="video-media-box">
-              <h3>🎥 காணொளி (Video)</h3>
-              <label class="import-label" for="video-import">
-                🎬 Video கோப்பைத் தேர்வு செய் (.mp4 / .webm)
-              </label>
-              <input type="file" id="video-import" accept="video/*" class="hidden-input" />
-              <video id="kollywood-video-player" controls muted loop playsinline class="media-player" preload="metadata">
-                <source src="video/apolozie.mp4" type="video/mp4" />
+            <div class="media-box kollywood-video-card">
+              <span class="lang-name">🎬 சிறப்புக் காணொளி 2 💙</span>
+              <video controls loop playsinline class="media-player kollywood-video-item" preload="metadata">
+                <source src="video/VID-20220313-WA0032.mp4" type="video/mp4" />
               </video>
-              <p class="media-status" id="video-file-name">இயல்புநிலை: video/apolozie.mp4 (Hover to Auto-Play)</p>
             </div>
           </div>
         </div>
@@ -485,6 +464,35 @@
       </div>
     </section>
   </main>
+
+  <!-- Final Auto-Popup Modal -->
+  <div
+    id="final-popup-modal"
+    class="final-popup-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="final-popup-title"
+  >
+    <div class="glass-card final-popup-card">
+      <button type="button" id="close-final-popup" class="popup-close-btn" aria-label="மூடு">
+        ✕
+      </button>
+      <div class="final-heart" aria-hidden="true">💙</div>
+      <h3 id="final-popup-title" class="section-heading">மாலதிக்காக...</h3>
+      <p class="final-popup-quote">
+        “இந்தப் பக்கங்கள் அனைத்தும் என் மனதில் இருந்ததை உன்னிடம் சொல்ல முயன்ற ஒரு பயணம்.
+        கடந்த காலத்தை மாற்ற முடியாது; உனக்குக் கொடுத்த வலியையும் அழிக்க முடியாது.
+        ஆனால் என் தவறுகளை உணர்ந்து, என்னைத் திருத்திக்கொண்டு, இனி யாருடைய மனதையும் என் வார்த்தைகளால்
+        காயப்படுத்தாமல் வாழ வேண்டும் என்பதே இந்த எழுத்துகளின் உண்மையான நோக்கம்.
+        நீ மன்னிக்க வேண்டும் என்று கட்டாயப்படுத்தவில்லை; என் மனதின் உண்மையான வருத்தத்தை மட்டும்
+        உனக்குத் தெரியப்படுத்த விரும்பினேன்.”
+      </p>
+      <p class="final-popup-sign">— மனதார வருந்தும் ஒருவன். 💙</p>
+      <button type="button" id="close-final-popup-btn" class="btn-romantic small-btn">
+        சரி 💙
+      </button>
+    </div>
+  </div>
   </div>
 
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>

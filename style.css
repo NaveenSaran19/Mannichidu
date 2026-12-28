@@ -1474,6 +1474,93 @@ body {
   }
 }
 
+/* Final Auto-Popup Modal */
+.final-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  animation: popupFadeIn 0.45s ease forwards;
+}
+
+.final-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 88svh;
+  overflow-y: auto;
+  text-align: center;
+  border: 1.5px solid rgba(125, 211, 252, 0.65);
+  box-shadow:
+    0 28px 70px rgba(2, 6, 23, 0.92),
+    0 0 48px rgba(56, 189, 248, 0.42);
+  animation: popupScaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.popup-close-btn {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e0f2fe;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.popup-close-btn:hover {
+  background: rgba(29, 78, 216, 0.85);
+  transform: scale(1.08);
+}
+
+.final-popup-quote {
+  font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+  line-height: 1.85;
+  color: #f0f9ff;
+  margin-bottom: 1.1rem;
+}
+
+.final-popup-sign {
+  font-size: 1.02rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-bottom: 1.3rem;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media print {
   body * {
     visibility: hidden;

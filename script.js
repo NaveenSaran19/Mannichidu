@@ -1,6 +1,7 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = window.innerWidth < 768;
 let userPausedBgMusic = false;
+let finalPopupShown = false;
 
 function resumeBgAudioIfAllowed() {
   const bgAudio = document.getElementById("bg-apology-audio");
@@ -64,12 +65,16 @@ const ALLOWED_DOBS = ["13/10/2001", "13-10-2001", "13102001", "2001-10-13"];
   function scheduleParaParaBg() {
     clearTimeout(paraParaTimer);
     paraParaTimer = setTimeout(() => {
-      if (!bgAudio || userPausedBgMusic) return;
+      if (!bgAudio) return;
+      const heroVid = document.getElementById("apology-motion-video");
+      const heroVidPlaying = heroVid && !heroVid.paused;
       bgAudio.pause();
       bgAudio.src = "audio/para%20para.mpeg";
       bgAudio.loop = true;
       bgAudio.load();
-      bgAudio.play().catch(() => { });
+      if (!userPausedBgMusic && !heroVidPlaying) {
+        bgAudio.play().catch(() => { });
+      }
     }, 10000);
   }
 
@@ -85,6 +90,7 @@ const ALLOWED_DOBS = ["13/10/2001", "13-10-2001", "13102001", "2001-10-13"];
   function showLocked() {
     clearTimeout(paraParaTimer);
     userPausedBgMusic = false;
+    finalPopupShown = false;
     mainContent.classList.add("hidden");
     loginScreen.classList.remove("hidden");
     if (bgAudio) {
@@ -646,33 +652,21 @@ if (!prefersReducedMotion) {
 
   const songCards = Array.from(document.querySelectorAll(".kollywood-song-card"));
   const songAudios = Array.from(document.querySelectorAll(".kollywood-song-audio"));
+  const videoCards = Array.from(document.querySelectorAll(".kollywood-video-card"));
+  const videoPlayers = Array.from(document.querySelectorAll(".kollywood-video-item"));
 
-  const audioImport = document.getElementById("audio-import");
-  const audioPlayer = document.getElementById("kollywood-audio-player");
-  const audioName = document.getElementById("audio-file-name");
-  const onlineAudioInput = document.getElementById("online-audio-url");
-  const loadOnlineAudioBtn = document.getElementById("load-online-audio-btn");
-  const audioBox = document.getElementById("audio-media-box");
-
-  const videoImport = document.getElementById("video-import");
-  const videoPlayer = document.getElementById("kollywood-video-player");
-  const videoName = document.getElementById("video-file-name");
-  const videoBox = document.getElementById("video-media-box");
   const heroVideo = document.getElementById("apology-motion-video");
   const heroVideoFrame = document.getElementById("video-3d-frame");
   const bgAudio = document.getElementById("bg-apology-audio");
 
-  let activeAudioUrl = null;
-  let activeVideoUrl = null;
-
   function pauseOthers(activeEl) {
-    [audioPlayer, videoPlayer, heroVideo, ...songAudios].forEach((el) => {
+    [heroVideo, ...songAudios, ...videoPlayers].forEach((el) => {
       if (el && el !== activeEl && !el.paused) {
         el.pause();
       }
     });
-    const isExternalAudio = activeEl === audioPlayer || activeEl === videoPlayer || songAudios.includes(activeEl);
-    if (bgAudio && isExternalAudio && !bgAudio.paused) {
+    const isExternalMedia = songAudios.includes(activeEl) || videoPlayers.includes(activeEl);
+    if (bgAudio && isExternalMedia && !bgAudio.paused) {
       bgAudio.pause();
     }
   }
@@ -694,88 +688,41 @@ if (!prefersReducedMotion) {
     });
   });
 
-  // Local Audio File Import
-  if (audioImport && audioPlayer) {
-    audioImport.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (activeAudioUrl) URL.revokeObjectURL(activeAudioUrl);
-      activeAudioUrl = URL.createObjectURL(file);
-      audioPlayer.src = activeAudioUrl;
-      audioPlayer.classList.remove("hidden");
-      pauseOthers(audioPlayer);
-      audioPlayer.play().catch(() => { });
-      if (audioName) audioName.textContent = `இணைக்கப்பட்டது: ${file.name}`;
-    });
-  }
+  videoCards.forEach((card) => {
+    const vid = card.querySelector(".kollywood-video-item");
+    if (!vid) return;
 
-  // Online Audio URL Import
-  if (loadOnlineAudioBtn && onlineAudioInput && audioPlayer) {
-    loadOnlineAudioBtn.addEventListener("click", () => {
-      const url = onlineAudioInput.value.trim();
-      if (!url) {
-        if (audioName) audioName.textContent = "தயவுசெய்து சரியான Online Audio URL-ஐ உள்ளிடவும்.";
-        return;
+    vid.addEventListener("play", () => pauseOthers(vid));
+
+    card.addEventListener("mouseenter", () => {
+      pauseOthers(vid);
+      vid.muted = false;
+      const p = vid.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          vid.muted = true;
+          vid.play().catch(() => { });
+        });
       }
-      if (activeAudioUrl) {
-        URL.revokeObjectURL(activeAudioUrl);
-        activeAudioUrl = null;
-      }
-      audioPlayer.src = url;
-      audioPlayer.classList.remove("hidden");
-      pauseOthers(audioPlayer);
-      audioPlayer.play().catch(() => { });
-      if (audioName) audioName.textContent = `Online Audio இணைக்கப்பட்டது: ${url}`;
     });
-  }
 
-  // Local Video File Import
-  if (videoImport && videoPlayer) {
-    videoImport.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (activeVideoUrl) URL.revokeObjectURL(activeVideoUrl);
-      activeVideoUrl = URL.createObjectURL(file);
-      videoPlayer.src = activeVideoUrl;
-      videoPlayer.classList.remove("hidden");
-      pauseOthers(videoPlayer);
-      videoPlayer.play().catch(() => { });
-      if (videoName) videoName.textContent = `இணைக்கப்பட்டது: ${file.name}`;
+    card.addEventListener("mouseleave", () => {
+      vid.pause();
+      resumeBgAudioIfAllowed();
     });
-  }
+  });
 
-  // Mouse hover auto-play (only one active at a time)
+  // Mouse hover auto-play for 3D showcase video
   if (heroVideoFrame && heroVideo) {
     heroVideoFrame.addEventListener("mouseenter", () => {
+      if (bgAudio && !bgAudio.paused) bgAudio.pause();
       pauseOthers(heroVideo);
       heroVideo.play().catch(() => { });
     });
   }
 
-  if (videoBox && videoPlayer) {
-    videoBox.addEventListener("mouseenter", () => {
-      pauseOthers(videoPlayer);
-      videoPlayer.play().catch(() => { });
-    });
-    videoBox.addEventListener("mouseleave", () => {
-      videoPlayer.pause();
-      resumeBgAudioIfAllowed();
-    });
-  }
-
-  if (audioBox && audioPlayer) {
-    audioBox.addEventListener("mouseenter", () => {
-      if (!audioPlayer.getAttribute("src")) return;
-      pauseOthers(audioPlayer);
-      audioPlayer.play().catch(() => { });
-    });
-    audioBox.addEventListener("mouseleave", () => {
-      audioPlayer.pause();
-      resumeBgAudioIfAllowed();
-    });
-  }
-
-  // Auto-off video/audio & resume bg audio when moving to another section
+  // Auto-play 3D video (+ auto-off bg audio) on entering #apology-video-3d;
+  // Auto-off video & resume bg audio when moving down/away to another section
   if (typeof IntersectionObserver !== "undefined") {
     const videoSection = document.getElementById("apology-video-3d");
     const kollywoodSection = document.getElementById("kollywood-media");
@@ -784,13 +731,29 @@ if (!prefersReducedMotion) {
       const videoObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
+            if (entry.isIntersecting) {
+              // Entering 3D video section: pause bg audio & auto-play video
+              if (bgAudio && !bgAudio.paused) {
+                bgAudio.pause();
+              }
+              pauseOthers(heroVideo);
+              heroVideo.muted = false;
+              const playPromise = heroVideo.play();
+              if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => {
+                  // Fallback to muted autoplay if browser blocks unmuted autoplay before gesture
+                  heroVideo.muted = true;
+                  heroVideo.play().catch(() => { });
+                });
+              }
+            } else {
+              // Leaving 3D video section: pause video & auto-play bg audio
               if (!heroVideo.paused) heroVideo.pause();
               resumeBgAudioIfAllowed();
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.25 }
       );
       videoObserver.observe(videoSection);
     }
@@ -800,7 +763,7 @@ if (!prefersReducedMotion) {
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) {
-              [audioPlayer, videoPlayer, ...songAudios].forEach((el) => {
+              [...videoPlayers, ...songAudios].forEach((el) => {
                 if (el && !el.paused) el.pause();
               });
               resumeBgAudioIfAllowed();
@@ -926,6 +889,47 @@ if (!prefersReducedMotion) {
       responseBox.textContent = "உன் நேரத்தையும் முடிவையும் முழுமையாக மதிப்பேன் மாலதி. எப்போது வேண்டுமானாலும் பேசலாம் 💙🌙";
       responseBox.classList.remove("hidden");
     });
+  }
+
+  // Final Auto-Popup Modal on scrolling to #final-section
+  const finalSection = document.getElementById("final-section");
+  const finalPopup = document.getElementById("final-popup-modal");
+  const closePopupTop = document.getElementById("close-final-popup");
+  const closePopupBtn = document.getElementById("close-final-popup-btn");
+
+  function closeFinalPopup() {
+    if (finalPopup) finalPopup.classList.add("hidden");
+  }
+
+  if (closePopupTop) closePopupTop.addEventListener("click", closeFinalPopup);
+  if (closePopupBtn) closePopupBtn.addEventListener("click", closeFinalPopup);
+  if (finalPopup) {
+    finalPopup.addEventListener("click", (e) => {
+      if (e.target === finalPopup) closeFinalPopup();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeFinalPopup();
+  });
+
+  if (finalSection && finalPopup && typeof IntersectionObserver !== "undefined") {
+    let popupDelayTimer = null;
+    const finalObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !finalPopupShown) {
+            finalPopupShown = true;
+            popupDelayTimer = setTimeout(() => {
+              finalPopup.classList.remove("hidden");
+            }, 650);
+          } else if (!entry.isIntersecting && !finalPopupShown) {
+            clearTimeout(popupDelayTimer);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    finalObserver.observe(finalSection);
   }
 })();
 
